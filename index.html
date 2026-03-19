@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Your Stylesheet -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav>
+  <div class="nav-logo" id="navName">Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<div class="hero">
+  <div class="hero-text fade-up">
+    <div class="hero-tag" id="heroTag">Available for Work</div>
+    <h1>Hello, I'm<br><span id="heroName">Dheeraj Kannaujiya</span></h1>
+    <p class="hero-bio" id="heroBio">
+      A passionate developer &amp; creator building meaningful digital experiences.
+      Click below to personalize your portfolio.
+    </p>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="openModal('profile')">✏️ Edit Profile</button>
+      <a href="#projects" class="btn btn-ghost">View Work ↓</a>
+    </div>
+  </div>
+
+  <!-- Profile Card (right side) -->
+  <div class="hero-card fade-up">
+
+    <!-- ── PHOTO UPLOAD AREA ── -->
+    <div class="avatar-area">
+      <div class="avatar" id="avatarEl" onclick="document.getElementById('avatarInput').click()" title="Click to change photo">
+        <span id="avatarEmoji">🧑‍💻</span>
+        <img id="avatarImg" src="" alt="Profile Photo" style="display:none;"/>
+        <div class="avatar-upload-overlay">📷 Change Photo</div>
+      </div>
+      <!-- Hidden file input for photo -->
+      <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="uploadAvatar(event)"/>
+
+      <div style="text-align:center;">
+        <div class="card-hero-name" id="cardName">Dheeraj Kannaujiya</div>
+        <div class="card-hero-role" id="cardRole">Developer &amp; Designer</div>
+      </div>
+
+      <!-- Photo upload button (visible below avatar) -->
+      <button class="photo-btn" onclick="document.getElementById('avatarInput').click()">
+        📷 Upload Profile Photo
+      </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div>
+        <div class="stat-num" id="projCount">0</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div>
+        <div class="stat-num" id="certCount">0</div>
+        <div class="stat-label">Certs</div>
+      </div>
+      <div>
+        <div class="stat-num" id="resumeUploaded">–</div>
+        <div class="stat-label">Resume</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PROJECTS ===================== -->
+<section id="projects">
+  <div class="section-header">
+    <div class="section-title">Selected <span>Projects</span></div>
+    <button class="btn btn-primary" onclick="openModal('project')">+ Add Project</button>
+  </div>
+
+  <div class="upload-zone" id="projectDropZone"
+    ondragover="dragOver(event,'projectDropZone')"
+    ondragleave="dragLeave(event,'projectDropZone')"
+    ondrop="dropFile(event,'project')"
+    onclick="document.getElementById('projectFileInput').click()">
+    <div class="upload-icon">🖥️</div>
+    <div class="upload-text">
+      <strong>Click or drag</strong> to upload project screenshots / files<br/>
+      <small>Images, PDFs, ZIP supported</small>
+    </div>
+    <input type="file" id="projectFileInput" accept="image/*,.pdf,.zip" multiple
+      style="display:none" onchange="uploadProjectFiles(event)"/>
+  </div>
+
+  <div class="cards-grid" id="projectsGrid">
+    <div class="empty-state">No projects yet — add your first one! 🚀</div>
+  </div>
+</section>
+
+<!-- ===================== CERTIFICATIONS ===================== -->
+<section id="certifications" style="border-top:1px solid var(--border);">
+  <div class="section-header">
+    <div class="section-title">Certifi<span>cations</span></div>
+    <button class="btn btn-primary" onclick="openModal('cert')">+ Add Cert</button>
+  </div>
+
+  <div class="upload-zone" id="certDropZone"
+    ondragover="dragOver(event,'certDropZone')"
+    ondragleave="dragLeave(event,'certDropZone')"
+    ondrop="dropFile(event,'cert')"
+    onclick="document.getElementById('certFileInput').click()">
+    <div class="upload-icon">🏆</div>
+    <div class="upload-text">
+      <strong>Click or drag</strong> to upload certification images / PDFs
+    </div>
+    <input type="file" id="certFileInput" accept="image/*,.pdf" multiple
+      style="display:none" onchange="uploadCertFiles(event)"/>
+  </div>
+
+  <div id="certsGrid" style="display:flex; flex-direction:column; gap:1rem;">
+    <div class="empty-state" style="text-align:center;">No certifications yet! 🏅</div>
+  </div>
+</section>
+
+<!-- ===================== RESUME SECTION ===================== -->
+<section id="resume" style="border-top:1px solid var(--border);">
+  <div class="section-header">
+    <div class="section-title">My <span>Resume</span></div>
+  </div>
+
+  <!-- Resume Upload Zone -->
+  <div class="upload-zone resume-zone" id="resumeDropZone"
+    ondragover="dragOver(event,'resumeDropZone')"
+    ondragleave="dragLeave(event,'resumeDropZone')"
+    ondrop="dropResume(event)"
+    onclick="document.getElementById('resumeFileInput').click()">
+    <div class="upload-icon">📄</div>
+    <div class="upload-text">
+      <strong>Click or drag</strong> to upload your Resume / CV<br/>
+      <small>PDF recommended (max 10 MB)</small>
+    </div>
+    <input type="file" id="resumeFileInput" accept=".pdf,.doc,.docx"
+      style="display:none" onchange="uploadResume(event)"/>
+  </div>
+
+  <!-- Resume Preview Card (shown after upload) -->
+  <div id="resumeCard" style="display:none;">
+    <div class="resume-card">
+      <div class="resume-icon">📄</div>
+      <div class="resume-info">
+        <div class="resume-filename" id="resumeFilename">resume.pdf</div>
+        <div class="resume-meta" id="resumeMeta">Uploaded</div>
+      </div>
+      <div class="resume-actions">
+        <a id="resumeDownloadBtn" href="#" download class="btn btn-primary" style="padding:0.6rem 1.2rem; font-size:0.75rem;">
+          ⬇ Download
+        </a>
+        <button onclick="viewResume()" class="btn btn-ghost" style="padding:0.6rem 1.2rem; font-size:0.75rem;">
+          👁 View
+        </button>
+        <button onclick="removeResume()" class="btn btn-ghost" style="padding:0.6rem 1.2rem; font-size:0.75rem; color:#ff6b6b; border-color:#ff6b6b;">
+          🗑 Remove
+        </button>
+      </div>
+    </div>
+
+    <!-- PDF preview iframe (shown when "View" clicked) -->
+    <div id="resumePreviewWrap" style="display:none; margin-top:1.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <span style="font-family:'DM Mono',monospace; font-size:0.8rem; color:var(--muted);">Preview</span>
+        <button onclick="closeResumePreview()" style="background:none; border:none; color:var(--muted); cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <iframe id="resumePreviewFrame" src="" style="width:100%; height:600px; border:1px solid var(--border); border-radius:12px; background:white;"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<div class="contact-bar" id="contact">
+  <div>
+    <div class="contact-title">Let's Connect</div>
+    <div class="contact-email" id="contactEmail">Add your email in profile settings</div>
+  </div>
+  <div class="contact-links" id="contactLinks">
+    <button class="contact-link" onclick="openModal('profile')">⚙️ Edit Contact Info</button>
+  </div>
+</div>
+
+<!-- ===================== MODALS ===================== -->
+
+<!-- Profile Modal -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal">
+    <h3>✏️ Edit Profile</h3>
+
+    <!-- Photo preview inside modal -->
+    <div style="display:flex; align-items:center; gap:1.5rem; margin-bottom:1.5rem; padding:1rem; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+      <div class="modal-avatar" id="modalAvatarPreview" onclick="document.getElementById('avatarInput').click()" title="Click to change photo">
+        <span id="modalAvatarEmoji">🧑‍💻</span>
+        <img id="modalAvatarImg" src="" alt="" style="display:none;"/>
+        <div class="avatar-upload-overlay" style="font-size:0.65rem; border-radius:50%;">Change</div>
+      </div>
+      <div>
+        <div style="font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.5rem;">Profile Photo</div>
+        <button class="btn btn-ghost" style="padding:0.5rem 1rem; font-size:0.7rem;" onclick="document.getElementById('avatarInput').click()">
+          📷 Upload Photo
+        </button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Dheeraj Kannaujiya</label>
+      <input class="form-input" id="inputName" placeholder="Jane Doe"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Role / Title</label>
+      <input class="form-input" id="inputRole" placeholder="Full Stack Developer"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Status Tag (shown on hero)</label>
+      <input class="form-input" id="inputTag" placeholder="Available for Work"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Bio</label>
+      <textarea class="form-textarea" id="inputBio" placeholder="Tell the world about yourself..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" id="inputEmail" type="email" placeholder="hello@yourname.com"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">GitHub URL</label>
+      <input class="form-input" id="inputGithub" placeholder="https://github.com/username"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">LinkedIn URL</label>
+      <input class="form-input" id="inputLinkedin" placeholder="https://linkedin.com/in/username"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
+      <button class="btn btn-ghost" onclick="closeModal('profileModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Project Modal -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal">
+    <h3>Add Project</h3>
+    <div class="form-group">
+      <label class="form-label">Project Name</label>
+      <input class="form-input" id="projName" placeholder="My Awesome App"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" id="projDesc" placeholder="What does this project do?"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <input class="form-input" id="projCat" placeholder="Web App, Mobile, AI..."/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tags (comma separated)</label>
+      <input class="form-input" id="projTags" placeholder="React, Node.js, Python"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Live URL (optional)</label>
+      <input class="form-input" id="projUrl" placeholder="https://myproject.com"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Thumbnail Image</label>
+      <input type="file" id="projImg" accept="image/*" class="file-input"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="saveProject()">Add Project</button>
+      <button class="btn btn-ghost" onclick="closeModal('projectModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cert Modal -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal">
+    <h3>Add Certification</h3>
+    <div class="form-group">
+      <label class="form-label">Certification Name</label>
+      <input class="form-input" id="certName" placeholder="AWS Cloud Practitioner"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Issuing Organization</label>
+      <input class="form-input" id="certIssuer" placeholder="Amazon Web Services"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date Earned</label>
+      <input class="form-input" id="certDate" type="month"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Certificate Image / PDF</label>
+      <input type="file" id="certImg" accept="image/*,.pdf" class="file-input"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="saveCert()">Add Certification</button>
+      <button class="btn btn-ghost" onclick="closeModal('certModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CERTIFICATE VIEWER LIGHTBOX ===================== -->
+<div class="cert-viewer-overlay" id="certViewerModal" onclick="handleViewerClick(event)">
+  <div class="cert-viewer-box">
+
+    <!-- Header -->
+    <div class="cert-viewer-header">
+      <div class="cert-viewer-meta">
+        <div class="cert-viewer-name" id="certViewerTitle">Certificate Name</div>
+        <div class="cert-viewer-issuer" id="certViewerIssuer">Issuer</div>
+      </div>
+      <div class="cert-viewer-btns">
+        <a id="certDownloadBtn" href="#" download class="btn btn-primary" style="padding:0.55rem 1.1rem; font-size:0.75rem;">
+          ⬇ Download
+        </a>
+        <button onclick="closeCertViewer()" class="cert-viewer-close" title="Close">✕</button>
+      </div>
+    </div>
+
+    <!-- Certificate content (image or PDF iframe injected here) -->
+    <div class="cert-viewer-content" id="certViewerContent"></div>
+
+  </div>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="profile.js"></script>
+<script src="projects.js"></script>
+<script src="certifications.js"></script>
+<script src="resume.js"></script>
+
+<script>
+  /* ---- SHARED UTILITIES (main.js inline) ---- */
+
+  function openModal(type) {
+    if (type === 'profile') {
+      document.getElementById('inputName').value     = profile.name;
+      document.getElementById('inputRole').value     = profile.role;
+      document.getElementById('inputBio').value      = profile.bio;
+      document.getElementById('inputEmail').value    = profile.email;
+      document.getElementById('inputGithub').value   = profile.github;
+      document.getElementById('inputLinkedin').value = profile.linkedin;
+      document.getElementById('inputTag').value      = profile.tag || 'Available for Work';
+      // Sync modal avatar preview with main avatar
+      syncModalAvatar();
+      document.getElementById('profileModal').classList.add('open');
+    } else if (type === 'project') {
+      ['projName','projDesc','projCat','projTags','projUrl'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('projectModal').classList.add('open');
+    } else if (type === 'cert') {
+      ['certName','certIssuer','certDate'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('certModal').classList.add('open');
+    }
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  // Close modal when clicking outside
+  document.querySelectorAll('.modal-overlay').forEach(el => {
+    el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+  });
+
+  // Read file as base64 DataURL
+  function readFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload  = e => resolve(e.target.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Update stats in hero card
+  function updateStats() {
+    document.getElementById('projCount').textContent = projects.length;
+    document.getElementById('certCount').textContent = certs.length;
+  }
+
+  // Drag & Drop shared handlers
+  function dragOver(e, id) {
+    e.preventDefault();
+    document.getElementById(id).classList.add('drag-over');
+  }
+  function dragLeave(e, id) {
+    document.getElementById(id).classList.remove('drag-over');
+  }
+  function dropFile(e, type) {
+    e.preventDefault();
+    const zoneId = type === 'project' ? 'projectDropZone' : 'certDropZone';
+    document.getElementById(zoneId).classList.remove('drag-over');
+    const files = e.dataTransfer.files;
+    if (type === 'project') uploadProjectFiles({ target: { files } });
+    else uploadCertFiles({ target: { files } });
+  }
+
+  // Close cert viewer when clicking outside the box
+  function handleViewerClick(e) {
+    if (e.target === document.getElementById('certViewerModal')) {
+      closeCertViewer();
+    }
+  }
+
+  // ESC key se bhi viewer band ho
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeCertViewer();
+      closeModal('profileModal');
+      closeModal('projectModal');
+      closeModal('certModal');
+    }
+  });
+
+  // Init on load
+  renderContacts();
+</script>
+
+</body>
+</html>
